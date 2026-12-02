@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "site/index.html"
+        ],
+        "createdAt": "2026-12-02T12:36:24.439Z",
+        "reason": "Claude: the page uses the paper token #F3EAD6 from dawnsong-ios/DESIGN.md, the app's own design system"
+      }
+    ]
+  }
+}

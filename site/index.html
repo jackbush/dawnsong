@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dawnsong: rewild your mornings</title>
+  <meta name="description" content="An iPhone alarm that wakes you with the birds singing where you are, at this time of year. Coming soon.">
+  <meta name="theme-color" content="#F4D4B1">
+  <style>
+    /* Colours are DESIGN.md's brand tokens from dawnsong-ios. The visual pass comes later. */
+    :root {
+      --paper: #F3EAD6;
+      --dawn: #F4D4B1;
+      --glow: #F7A15C;
+      --sun: #E0640F;
+      --sun-ink: #A8490A;
+      --ink: #2A2420;
+      --ink-soft: #6B5F55;
+      --pad: clamp(1.5rem, 6vw, 6rem);
+      --gap: clamp(4rem, 10vw, 8rem);
+    }
+    * { box-sizing: border-box; }
+    html { background: var(--paper); }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font: 400 1.125rem/1.6 system-ui, -apple-system, sans-serif;
+    }
+    a { color: inherit; text-underline-offset: 0.2em; }
+    :focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+    h1, h2, .brand { font-family: Georgia, "Times New Roman", serif; font-weight: 400; letter-spacing: -0.01em; text-wrap: balance; }
+    h2 { font-size: clamp(1.75rem, 3.5vw, 2.75rem); line-height: 1.1; margin: 0 0 1rem; }
+    p { margin: 0 0 1rem; max-width: 36rem; text-wrap: pretty; }
+    .soft { color: var(--ink-soft); }
+
+    .top { display: flex; justify-content: space-between; align-items: center; padding: 1.5rem var(--pad); }
+    .brand { font-size: 1.5rem; text-decoration: none; }
+    .top nav { display: flex; gap: 1.5rem; font-weight: 600; font-size: 1rem; }
+    .top nav a { text-decoration: none; }
+    .top nav a:hover { text-decoration: underline; }
+
+    /* The only gradient is the sky, as in the app: paper at the top, glow at the horizon. */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      min-height: 88svh;
+      display: grid;
+      align-content: end;
+      padding: 4rem var(--pad) 12svh;
+      background: linear-gradient(to bottom, var(--paper) 0%, var(--paper) 40%, var(--dawn) 80%, var(--glow) 100%);
+      border-bottom: 2px solid var(--ink);
+    }
+    .sun {
+      position: absolute;
+      right: 12vw;
+      bottom: calc(-1 * clamp(4rem, 9vw, 8rem));
+      width: clamp(8rem, 18vw, 16rem);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: var(--sun);
+    }
+    .hero > :not(.sun) { position: relative; }
+    .hero h1 { font-size: clamp(3.25rem, 10vw, 8rem); line-height: 1; margin: 0 0 1.5rem; max-width: 10ch; }
+    .hero p { font-size: clamp(1.125rem, 2vw, 1.375rem); }
+    .soon {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.6rem 1.2rem;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    section { padding: var(--gap) var(--pad) 0; }
+    .steps { display: grid; gap: 3rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+    .steps h3, .extras h3 { font-size: 1.25rem; margin: 0 0 0.5rem; }
+    .extras { display: grid; gap: 2.5rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); margin-top: 3rem; }
+
+    .research { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: 1.75rem; max-width: 40rem; }
+    .research p { margin: 0; }
+    .research cite { display: block; font-style: normal; font-size: 0.9rem; color: var(--ink-soft); margin-top: 0.25rem; }
+
+    .faq { max-width: 40rem; }
+    .faq dt { font-weight: 700; margin-top: 1.75rem; }
+    .faq dd { margin: 0.25rem 0 0; }
+
+    .end { padding-bottom: var(--gap); }
+    .end h2 { font-size: clamp(2.25rem, 6vw, 4.5rem); }
+    footer { display: flex; flex-wrap: wrap; gap: 1.5rem; padding: 2rem var(--pad); border-top: 2px solid var(--ink); font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./">Dawnsong</a>
+    <nav>
+      <a href="#how">How it works</a>
+      <a href="#questions">Questions</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="sun" aria-hidden="true"></div>
+      <h1>Rewild your mornings.</h1>
+      <p>An iPhone alarm that wakes you with the birds singing where you are, at this time of year. It can follow the sunrise and bring your lights up.</p>
+      <p><span class="soon">Coming soon to iPhone</span></p>
+    </div>
+
+    <section>
+      <h2>Wherever you sleep, the birds outside have been up since before it got light.</h2>
+      <p>Most of us spend nearly all our time indoors, and most mornings start with a beep a phone company picked. Outside, through the double glazing and past the bins, there's a blackbird or a robin or a tūī that's been at it for an hour.</p>
+      <p>There are fewer of them than there were. Across North America and Europe, spring birdsong has got quieter and less varied over the last 25 years. They're still out there, and Dawnsong brings them back into your mornings.</p>
+    </section>
+
+    <section id="how">
+      <h2>How it works</h2>
+      <div class="steps">
+        <div>
+          <h3>Pick sunrise, or a time.</h3>
+          <p>Set it a little before or after sunrise and it moves with the light through the year, so you're not late in December or up at 4 in June. Or pick a time, the same every day.</p>
+        </div>
+        <div>
+          <h3>Wake to the birds near you.</h3>
+          <p>It plays the birds and insects that sing where you are, this week of the year. Open the app afterwards to see what was singing and who recorded it.</p>
+        </div>
+        <div>
+          <h3>Let the light in.</h3>
+          <p>With HomeKit, your bedroom lights come up before the alarm, so it's light on winter mornings when it isn't outside.</p>
+        </div>
+      </div>
+
+      <div class="extras">
+        <div>
+          <h3>Birds from home.</h3>
+          <p>Pin home, or somewhere you loved on holiday, and an alarm plays the birds from there while it still follows sunrise where you are.</p>
+        </div>
+        <div>
+          <h3>All night.</h3>
+          <p>Start quiet night sounds at bedtime and the birds fade in over the last 20 minutes, while the screen goes from black to a sunrise.</p>
+        </div>
+        <div>
+          <h3>On the road.</h3>
+          <p>Turn on "Follow me when I travel" and sunrise and the birds follow you on a trip.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Why the dawn.</h2>
+      <p class="soft">What the research has found. None of it was done with Dawnsong, and none of it is a promise.</p>
+      <ul class="research">
+        <li>
+          <p>In a study of nearly 1,300 people, seeing or hearing birds was linked to better mental wellbeing, for up to eight hours afterwards.</p>
+          <cite><a href="https://doi.org/10.1038/s41598-022-20207-6">Hammoud et al., Scientific Reports, 2022</a></cite>
+        </li>
+        <li>
+          <p>People who spend more of the day in daylight find it easier to wake up and feel less tired, and their mood tends to be better.</p>
+          <cite><a href="https://doi.org/10.1016/j.jad.2021.08.056">Burns et al., Journal of Affective Disorders, 2021</a></cite>
+        </li>
+        <li>
+          <p>The EU and UK have lost around 600 million breeding birds since 1980, and the US and Canada nearly 3 billion since 1970.</p>
+          <cite><a href="https://doi.org/10.1002/ece3.8282">Burns et al., Ecology and Evolution, 2021</a> and <a href="https://doi.org/10.1126/science.aaw1313">Rosenberg et al., Science, 2019</a></cite>
+        </li>
+        <li>
+          <p>Spring birdsong has got quieter and less varied over 25 years, rebuilt from bird counts at more than 200,000 sites.</p>
+          <cite><a href="https://doi.org/10.1038/s41467-021-26488-1">Morrison et al., Nature Communications, 2021</a></cite>
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>10% of profits go to conservation.</h2>
+      <p>An alarm can't put birds back. A tenth of what Dawnsong makes goes to a conservation charity that can.</p>
+    </section>
+
+    <section>
+      <h2>Nothing leaves your phone.</h2>
+      <p>There's no account and no analytics. Your location is used on the phone to work out sunrise and which birds to play, and isn't sent anywhere. You pay once, with no subscription.</p>
+    </section>
+
+    <section id="questions">
+      <h2>Questions</h2>
+      <dl class="faq">
+        <dt>When's it out?</dt>
+        <dd>Soon, on the App Store. There's no mailing list, because that would mean collecting your email.</dd>
+        <dt>Does it work where I live?</dt>
+        <dd>It picks recordings for where you are and the week of the year, and plays the nearest ones it has when there's nothing closer.</dd>
+        <dt>Will it actually wake me up?</dt>
+        <dd>It goes off like the iPhone's own alarm, with snooze on the Lock Screen.</dd>
+        <dt>Who made the recordings?</dt>
+        <dd>Field recordists, credited by name in the app next to every recording.</dd>
+        <dt>Do I need smart lights?</dt>
+        <dd>No, they're an extra. To bring the lights up with the app closed, you'll need HomeKit lights and a home hub.</dd>
+        <dt>Is there a subscription?</dt>
+        <dd>No. You pay once. This week's chorus is free to listen to before you buy.</dd>
+        <dt>Android?</dt>
+        <dd>iPhone only for now.</dd>
+      </dl>
+    </section>
+
+    <section class="end">
+      <h2>Wake with the birds outside.</h2>
+      <p><span class="soon">Coming soon to iPhone</span></p>
+    </section>
+  </main>
+
+  <footer>
+    <span>Dawnsong</span>
+    <a href="https://jackbush.github.io/instead/">From the maker of Instead</a>
+  </footer>
+</body>
+</html>
